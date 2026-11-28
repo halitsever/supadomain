@@ -30,7 +30,7 @@ Everything happens in your browser:
 2. It sends `GET <server>/domain/<name>` to that registry, for example `https://rdap.verisign.com/com/v1/domain/example.com`.
 3. It reads the `expiration`, `registration` and `last changed` events, the registrar entity, the status list and the nameservers from the JSON answer.
 
-There is no server of ours in between, and nothing about your lookup is stored. The answer comes straight from the registry, which is the source of truth for the date. To run the same query in a terminal, see [how to check a domain expiry date without WHOIS](/blog/check-domain-expiry-date).
+There is no server of ours in between, and nothing about your lookup is stored. Registries publish this data over RDAP, so the answer comes straight from the registry, which is the source of truth for the date. To run the same query in a terminal, see [how to check a domain expiry date without WHOIS](/blog/check-domain-expiry-date).
 
 ## Which TLDs work
 
@@ -55,6 +55,16 @@ Other TLDs that IANA lists are tried the same way. When one fails, the checker s
 - **Status** lists the registry's status codes. `client transfer prohibited` is a normal registrar lock. `auto renew period`, `redemption period` and `pending delete` are highlighted because they mean the domain is in its renewal or deletion cycle; [domain renewal](/blog/domain-renewal) explains each stage.
 - **Registrar** is the company the registry has on record. If an email about your domain's expiry names someone else, read [domain expiry scam emails](/blog/domain-expiry-scam-email).
 - Contact details are not shown. Registries and registrars redact them; [the RDAP server redacted the value](/blog/rdap-server-redacted-the-value) explains how.
+
+## What happens when a domain expires
+
+The expiration date is the end of the registration period you paid for. When it passes without a renewal, the name goes through a few stages before anyone else can register it. For a .com:
+
+1. **Grace period.** Your domain registrar can still renew the domain, for a time it sets itself. ICANN's rules make the registrar switch off DNS for at least part of this window, so the website and email on the domain stop working.
+2. **Redemption period.** If the registrar deletes the name, the registry holds it for 30 days. Only the old registrant can restore it, through the same registrar, and only for a redemption fee.
+3. **Pending delete.** Five days in which nothing can be done. Then the expired domain is released and anyone can register it.
+
+[Domain renewal](/blog/domain-renewal) has the full timeline and ICANN's sources. Domain expiry is also separate from SSL certificate expiry: a TLS certificate has its own end date, set by the certificate authority, and renewing one does not renew the other.
 
 ## Check once, or get told before it expires
 
