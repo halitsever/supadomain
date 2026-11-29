@@ -80,7 +80,7 @@ A lookup tells you the date today. To be told before it arrives, [Supadomain](/)
 
 ### How do I check a domain's expiry date?
 
-Look it up over RDAP: run curl -sL https://rdap.org/domain/example.com and read the event with eventAction expiration, or use an in-browser RDAP checker.
+Look it up over RDAP: run `curl -sL https://rdap.org/domain/example.com` and read the event with `eventAction` `expiration`, or use an in-browser RDAP checker.
 
 ### Why does my domain show no expiry date?
 
