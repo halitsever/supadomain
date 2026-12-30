@@ -41,7 +41,7 @@ function pageJsonLd(fm: Record<string, any>, url: string, title: string, pageDes
         url,
         mainEntityOfPage: url,
         datePublished: fm.date,
-        dateModified: fm.date,
+        dateModified: fm.updated ?? fm.date,
         inLanguage: 'en',
         image: `${site}og.png`,
         keywords: fm.keyword,
