@@ -1,7 +1,5 @@
 <p align="center">
-<img src="./assets/Supadomain Logo.png" height="80" width="80" alt="Supadomain logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Supadomain">
+<img src="assets/readme-banner.webp" width="100%" alt="Supadomain: self-hosted domain expiration checker"/>
 
 <p align="center">
 Self-hosted domain monitoring tool and domain expiration checker built with Nuxt, Vue and MongoDB.<br>
