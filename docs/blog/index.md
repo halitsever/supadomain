@@ -54,7 +54,7 @@ Use RDAP as a free WHOIS API: one HTTPS request returns JSON with expiry date, s
 
 ## [Domain status codes: clientTransferProhibited and the rest, explained](/blog/domain-status-codes)
 
-What clientTransferProhibited, serverHold, redemptionPeriod and other domain status codes mean, who sets them, how RDAP shows them and when to act.
+Enter a domain or paste its status: see what clientTransferProhibited, clientHold and every other EPP status code means, and what you have to do.
 
 ## [EPP code: the domain transfer code explained](/blog/epp-code)
 
