@@ -7,6 +7,8 @@ import './custom.css'
 import Landing from './Landing.vue'
 import ExpiryChecker from './ExpiryChecker.vue'
 import StatusDecoder from './StatusDecoder.vue'
+import RedactedFields from './RedactedFields.vue'
+import RdapServerFinder from './RdapServerFinder.vue'
 
 export default {
   extends: DefaultTheme,
@@ -14,5 +16,7 @@ export default {
     app.component('Landing', Landing)
     app.component('ExpiryChecker', ExpiryChecker)
     app.component('StatusDecoder', StatusDecoder)
+    app.component('RedactedFields', RedactedFields)
+    app.component('RdapServerFinder', RdapServerFinder)
   },
 } satisfies Theme

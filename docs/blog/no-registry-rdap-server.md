@@ -1,18 +1,23 @@
 ---
-title: "\"No Registry RDAP Server Was Identified\": Fix"
+title: "\"No Registry RDAP Server Was Identified\": What to Do"
 titleTemplate: false
-description: "Why RDAP lookups fail for .io, .co, .de, .eu and 170 other ccTLDs, how the IANA bootstrap file works, and what to use for those domains instead."
+description: "Your domain is fine: its registry just runs no RDAP server. Enter the domain to get the registry to ask instead, for .io, .de, .co, .eu and 168 more."
 headline: "\"No registry RDAP server was identified\": what it means"
 date: "2026-11-28"
+updated: "2026-12-31"
 keyword: "no registry rdap server was identified for this domain."
-faq: [{"q": "Why does RDAP not work for .io domains?", "a": "The .io registry has no RDAP server listed in IANA's bootstrap file, so RDAP clients cannot find one. Use the registry's WHOIS service or website instead."}, {"q": "Does every TLD support RDAP?", "a": "No. In November 2026, 1,203 of 1,435 TLDs had an RDAP server in IANA's bootstrap file. Most of the missing ones are country codes."}]
+faq: [{"q": "Why does RDAP not work for .io domains?", "a": "The .io registry has no RDAP server listed in IANA's bootstrap file, so RDAP clients cannot find one. Use the registry's WHOIS service or website instead."}, {"q": "Does every TLD support RDAP?", "a": "No. In December 2026, 1,205 of 1,435 TLDs had an RDAP server in IANA's bootstrap file. Most of the missing ones are country codes."}]
 ---
 
 # "No registry RDAP server was identified": what it means
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time></p>
 
 <p class="lead">An RDAP client finds the right server for a domain in a list that IANA publishes. When the domain's top-level domain is not in that list, the client has nowhere to send the query, and you get a message like "no registry RDAP server was identified for this domain". The domain is fine; its registry just does not publish RDAP.</p>
+
+## Check your domain
+
+<RdapServerFinder />
 
 ## How an RDAP client picks a server
 
@@ -31,14 +36,14 @@ The client matches the domain's labels against the list, longest match first, th
 
 ## Which TLDs are missing
 
-We compared IANA's bootstrap file (published 20 November 2026) with its list of all top-level domains (version 2026112700):
+We compared IANA's bootstrap file (published 2 December 2026) with its list of all top-level domains (version 2026123000):
 
 | | Count |
 | --- | --- |
 | TLDs in the root zone | 1,435 |
-| TLDs with an RDAP server in the bootstrap file | 1,203 |
-| TLDs without one | 232 |
-| Country-code TLDs without one | 174 of 248 |
+| TLDs with an RDAP server in the bootstrap file | 1,205 |
+| TLDs without one | 230 |
+| Country-code TLDs without one | 172 of 248 |
 
 Almost every generic TLD is covered, because ICANN requires RDAP from gTLD registries. The gaps are country codes, which set their own rules, and a few special TLDs such as .edu and .mil. Among the well-known ones, these had no entry: **.io, .co, .me, .us, .de, .eu, .it, .es, .ch, .se, .be, .at, .dk, .jp, .cn, .ru, .tr, .mx, .nz and .za**.
 
@@ -79,7 +84,7 @@ The .io registry has no RDAP server listed in IANA's bootstrap file, so RDAP cli
 
 ### Does every TLD support RDAP?
 
-No. In November 2026, 1,203 of 1,435 TLDs had an RDAP server in IANA's bootstrap file. Most of the missing ones are country codes.
+No. In December 2026, 1,205 of 1,435 TLDs had an RDAP server in IANA's bootstrap file. Most of the missing ones are country codes.
 
 ## Related posts
 

@@ -191,7 +191,7 @@ body {
 
 /* Blog posts: byline and the opening paragraph. */
 .vp-doc .post-meta {
-  margin-top: -8px;
+  margin-top: 12px;
   font-size: 14px;
   color: var(--sd-mute);
 }
