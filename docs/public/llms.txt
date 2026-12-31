@@ -18,7 +18,7 @@
 ## Blog
 
 - [All posts](https://projects.halit.org/supadomain/blog/)
-- [How to get a Slack webhook URL](https://projects.halit.org/supadomain/blog/slack-webhook-url): Create a Slack incoming webhook, find the webhook URL, test it with curl and read Slack's error codes. Then paste it into Supadomain or Alertmanager.
+- [How to get a Slack webhook URL](https://projects.halit.org/supadomain/blog/slack-webhook-url): Get a Slack webhook URL in four steps, then build the message to send: text, link or image, as curl, Python or Node.js. With Slack's error codes explained.
 - [Domain renewal: grace period, redemption and auto-renew](https://projects.halit.org/supadomain/blog/domain-renewal): How domain renewal works for .com and other gTLDs under ICANN rules: reminder emails, auto-renew, the grace period after expiry, redemption fees and deletion.
 - [Transferring an expired domain: what ICANN's rules allow](https://projects.halit.org/supadomain/blog/transfer-expired-domain): Yes, in most cases. What ICANN's Transfer Policy says about expired domains, the 60-day locks, redemption, auth codes and the year a transfer adds.
 - [Why an RDAP lookup says the value was redacted, and what stays visible](https://projects.halit.org/supadomain/blog/rdap-server-redacted-the-value): The registry or registrar hid that field on purpose, usually for privacy. Enter a domain to see which fields are hidden and how to reach the owner.

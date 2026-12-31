@@ -10,6 +10,7 @@ import ExpiryChecker from './ExpiryChecker.vue'
 import StatusDecoder from './StatusDecoder.vue'
 import RedactedFields from './RedactedFields.vue'
 import RdapServerFinder from './RdapServerFinder.vue'
+import SlackMessage from './SlackMessage.vue'
 
 export default {
   extends: DefaultTheme,
@@ -20,5 +21,6 @@ export default {
     app.component('StatusDecoder', StatusDecoder)
     app.component('RedactedFields', RedactedFields)
     app.component('RdapServerFinder', RdapServerFinder)
+    app.component('SlackMessage', SlackMessage)
   },
 } satisfies Theme

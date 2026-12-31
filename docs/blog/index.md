@@ -10,7 +10,7 @@ description: "Guides on domain expiry and RDAP: renewal and transfers, status co
 
 ## [How to get a Slack webhook URL](/blog/slack-webhook-url)
 
-Create a Slack incoming webhook, find the webhook URL, test it with curl and read Slack's error codes. Then paste it into Supadomain or Alertmanager.
+Get a Slack webhook URL in four steps, then build the message to send: text, link or image, as curl, Python or Node.js. With Slack's error codes explained.
 
 ## [Domain renewal: grace period, redemption and auto-renew](/blog/domain-renewal)
 
