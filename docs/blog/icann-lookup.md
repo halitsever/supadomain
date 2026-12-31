@@ -1,20 +1,25 @@
 ---
-title: "ICANN Lookup: What the Registration Data Tool Shows"
+title: "ICANN Domain Lookup: Registrar, Dates, Status, Owner"
 titleTemplate: false
-description: "ICANN Lookup is ICANN's RDAP client for domain data: what its results show, where each field comes from, why contacts are hidden, and the same query in curl."
-headline: "ICANN Lookup: what ICANN's registration data tool shows and where it gets it"
+description: "Look up a domain's registrar, dates, status and abuse contact from the registry itself, and see what ICANN Lookup shows, where it comes from and what it hides."
+headline: "Look up a domain's registration data, the way ICANN Lookup does"
 date: "2026-11-28"
+updated: "2026-12-31"
 keyword: "icann lookup"
 faq: [{"q": "What is ICANN Lookup?", "a": "It is ICANN's free registration data lookup tool at lookup.icann.org. It sends an RDAP query to the registry and registrar for a domain, IP network or ASN and shows the answer in a readable form."}, {"q": "Is ICANN Lookup the same as a WHOIS lookup?", "a": "It replaced ICANN's old WHOIS service. It queries RDAP first and only falls back to the registry's WHOIS server, after a captcha, when the RDAP service for that domain is unavailable."}, {"q": "Why does ICANN Lookup not show the owner of a domain?", "a": "Applicable law and ICANN policy let registrars withhold personal contact data. The result then shows a redacted label. People with a legitimate interest can ask for nonpublic gTLD data through ICANN's Registration Data Request Service."}]
 ---
 
-# ICANN Lookup: what ICANN's registration data tool shows and where it gets it
+# Look up a domain's registration data, the way ICANN Lookup does
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">ICANN Lookup, the registration data lookup tool at lookup.icann.org, is the official place to look up who registered a domain, when it expires and which registrar holds it. It does not keep a database of its own: it asks the registry and the registrar over RDAP and shows what they answer.</p>
+<p class="lead">Every domain has a public record: who sold it, when it was registered, when it runs out and whether it is locked. ICANN Lookup at <a href="https://lookup.icann.org/">lookup.icann.org</a> is the official tool for reading it. This form asks the same registries the same question and explains each status.</p>
 
-## What the tool is
+<DomainRecord />
+
+The answer comes from the registry of the ending, such as Verisign for .com. For the owner, the form also asks the registrar when the registry names its server. Neither ICANN nor this site keeps a copy of the data.
+
+## What ICANN Lookup is
 
 ICANN's [lookup FAQ](https://lookup.icann.org/en/faq) describes it as a free public service and a JavaScript client for the Registration Data Access Protocol (RDAP). You enter a domain name, an IP network or an autonomous system number; the tool queries the authoritative RDAP servers in real time and formats the JSON they return. ICANN's terms of use add that it does not generate, collect or store the data for RDAP lookups.
 

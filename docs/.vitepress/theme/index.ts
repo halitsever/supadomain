@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './custom.css'
 import Landing from './Landing.vue'
+import DomainRecord from './DomainRecord.vue'
 import ExpiryChecker from './ExpiryChecker.vue'
 import StatusDecoder from './StatusDecoder.vue'
 import RedactedFields from './RedactedFields.vue'
@@ -14,6 +15,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('Landing', Landing)
+    app.component('DomainRecord', DomainRecord)
     app.component('ExpiryChecker', ExpiryChecker)
     app.component('StatusDecoder', StatusDecoder)
     app.component('RedactedFields', RedactedFields)
