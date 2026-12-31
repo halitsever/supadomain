@@ -1,21 +1,45 @@
 ---
-title: How to monitor domain expiration
-description: How to monitor domain expiration, from registrar reminders and manual RDAP checks to a self-hosted domain monitoring tool that alerts your team in Slack.
+title: 'Domain Expiration Monitoring: Free Script and Alerts'
+titleTemplate: false
+description: Monitor domain expiration for free. Build a script for your domains that warns you in Slack, Discord, ntfy or by email, or use a self-hosted monitor.
 ---
 
-# Monitor domain expiration with RDAP lookups and Slack alerts
+# Monitor domain expiration with a free script or a self-hosted tool
 
-A domain is a lease with an end date. When the date passes, the website and the email behind the name stop working, and once the grace periods run out someone else can register it. Monitoring domain expiration means making sure a person hears about that date while there is still time to renew.
+The cheapest way to monitor domain expiration is a small script that asks the registry for each date once a day and writes to you when one is close. Enter your domains and pick where the warning should go.
 
-There are four common ways to do it. They differ in who gets the reminder and how much you have to remember yourself.
+<MonitorScript />
 
-## 1. Rely on the registrar
+The script needs `curl` and `jq`. It finds the right registry for each domain in [IANA's list](https://data.iana.org/rdap/dns.json) and asks it over RDAP, so it does not depend on a lookup website. It writes nothing when every domain has enough time left.
+
+## Set the script up
+
+**On a server or a Mac that stays on:**
+
+1. Save the script as `check-domains.sh` in your home folder.
+2. Run it once with your address: `ALERT_URL='https://...' sh check-domains.sh`. For Slack that is an [incoming webhook URL](/blog/slack-webhook-url), for Discord a channel webhook URL, for ntfy the address of your topic, such as `https://ntfy.sh/your-topic`.
+3. To see a test message, set `WARN_DAYS` to 4000 for one run.
+4. Run `crontab -e` and add the line above. It runs every day at 08:17.
+
+**Without a server, on GitHub Actions:** put both files in a private repository. The job fails when a domain needs attention, and GitHub notifies you about the failed run if your notification settings allow it. Two rules from [GitHub's documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) matter here: scheduled jobs run only from the default branch, and in a public repository they are switched off after 60 days without activity.
+
+## What the script cannot see
+
+- **Some country endings have no public RDAP server**, `.de` among them. The script says "no expiry date found" for those every day. Take them off the list and put the date in a calendar.
+- **It cannot tell you that it stopped.** If the server is off, no warning comes. Keep the registrar's own reminders on as well.
+- **It knows the registry's date, not your payment.** A domain with auto-renew and an expired card looks the same as a healthy one until the date is near.
+
+To check a list once, without setting anything up, use the [domain expiry checker](/domain-expiry-checker/).
+
+## Other ways to keep track
+
+### Rely on the registrar
 
 Registrars email the account holder before a domain expires, and most offer auto-renew. This costs nothing and you should leave it on.
 
 It fails in quiet ways. The reminder goes to one mailbox, often the person who registered the name years ago. Auto-renew depends on a payment card that can expire before the domain does. If your domains are spread across several registrars, there is no single place to look.
 
-## 2. Check the date by hand
+### Check the date by hand
 
 You can check a domain's expiration date yourself with one RDAP request. This command prints the expiry date the registry holds:
 
@@ -26,11 +50,11 @@ curl -sL https://rdap.org/domain/example.com \
 
 It is the same lookup Supadomain makes. A manual check is fine for one domain you are curious about. As a routine it depends on someone remembering to run it.
 
-## 3. Put it in a calendar
+### Put it in a calendar
 
 A calendar entry a month before each expiry date is a real improvement, because a shared calendar reaches more than one person. The weakness is upkeep. Each renewal moves the date, each new domain needs an entry, and nothing tells you when the calendar and the registry disagree.
 
-## 4. Run a domain monitor
+### Run a domain monitor
 
 A domain monitoring tool keeps the list for you, reads the dates from the registry and sends the reminder to a place your team already watches. Hosted services do this for a subscription. Supadomain does it on your own server, with the list stored in your own MongoDB.
 

@@ -11,6 +11,7 @@ import ExpiryList from './ExpiryList.vue'
 import StatusDecoder from './StatusDecoder.vue'
 import RedactedFields from './RedactedFields.vue'
 import RdapServerFinder from './RdapServerFinder.vue'
+import MonitorScript from './MonitorScript.vue'
 import SlackMessage from './SlackMessage.vue'
 
 export default {
@@ -23,6 +24,7 @@ export default {
     app.component('StatusDecoder', StatusDecoder)
     app.component('RedactedFields', RedactedFields)
     app.component('RdapServerFinder', RdapServerFinder)
+    app.component('MonitorScript', MonitorScript)
     app.component('SlackMessage', SlackMessage)
   },
 } satisfies Theme
