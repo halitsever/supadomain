@@ -22,7 +22,7 @@ Yes, in most cases. What ICANN's Transfer Policy says about expired domains, the
 
 ## [Why an RDAP lookup says the value was redacted, and what stays visible](/blog/rdap-server-redacted-the-value)
 
-Why RDAP lookups hide registrant names, emails and phone numbers, how RFC 9537 marks redacted fields, and which data stays visible, including expiry dates.
+The registry or registrar hid that field on purpose, usually for privacy. Enter a domain to see which fields are hidden and how to reach the owner.
 
 ## [Domain expiry scam emails: check the real date first](/blog/domain-expiry-scam-email)
 
@@ -30,7 +30,7 @@ Got an urgent email saying your services may be interrupted due to domain expiry
 
 ## ["No registry RDAP server was identified": what it means](/blog/no-registry-rdap-server)
 
-Why RDAP lookups fail for .io, .co, .de, .eu and 170 other ccTLDs, how the IANA bootstrap file works, and what to use for those domains instead.
+Your domain is fine: its registry just runs no RDAP server. Enter the domain to get the registry to ask instead, for .io, .de, .co, .eu and 168 more.
 
 ## [Find a domain's expiry date with one RDAP command](/blog/check-domain-expiry-date)
 
