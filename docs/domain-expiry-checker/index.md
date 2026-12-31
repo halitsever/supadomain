@@ -1,11 +1,13 @@
 ---
-title: "Domain Expiry Checker: Free RDAP Lookup | Supadomain"
+title: "Domain Expiry Checker for One Domain or a Whole List"
 titleTemplate: false
-description: "Check when a domain expires, right in your browser. This free domain expiry checker asks the registry over RDAP and shows days left, registrar and status."
+description: "Check domain expiry dates at the registry, one name or up to 50 at once. See days left, sort by date and save reminders to your calendar. Free, no sign-up."
 aside: false
 faq:
   - q: "Is this domain expiry checker free?"
     a: "Yes. It runs in your browser and asks the registry's public RDAP server directly. There is no sign-up and no limit set by this site, though some registries limit how often one address can query them."
+  - q: "Can I check many domains at once?"
+    a: "Yes, up to 50 in one go. The list asks each registry one name at a time, sorts the answers by date and saves them as a CSV file or as calendar reminders."
   - q: "Does the checker store the domains I look up?"
     a: "No. The page has no server of its own. Your browser fetches IANA's bootstrap file and then the registry's RDAP answer, and nothing is sent to Supadomain."
   - q: "Why can't it check .io, .co or .de domains?"
@@ -18,9 +20,19 @@ faq:
 
 # Domain expiry checker
 
-Find out when a domain expires. Enter a domain and this page asks the registry that runs its top-level domain, over RDAP, for the expiry date, the days left, the registrar and the domain's status codes. It works for .com, .net, .org and most other generic TLDs, and for the country codes listed [below](#which-tlds-work).
+Enter a domain to see when it expires, how many days are left, who the registrar is and what status it has. The answer comes from the registry that runs the ending, such as .com or .org.
 
 <ExpiryChecker />
+
+## Check several domains at once
+
+Paste your list, for example from your registrar's export. The names that expire first come out on top.
+
+<ExpiryList />
+
+The calendar file has two entries per domain: one 30 days before the date and one on the day. Open it in Google Calendar, Apple Calendar or Outlook. The entries do not move when you renew, so check again after that.
+
+Fifty .com names take about a minute, because each registry is asked slowly.
 
 ## How the checker works
 
@@ -75,6 +87,10 @@ A lookup tells you the date today. To get a warning before the date, run a monit
 ### Is this domain expiry checker free?
 
 Yes. It runs in your browser and asks the registry's public RDAP server directly. There is no sign-up and no limit set by this site, though some registries limit how often one address can query them.
+
+### Can I check many domains at once?
+
+Yes, up to 50 in one go. The list asks each registry one name at a time, sorts the answers by date and saves them as a CSV file or as calendar reminders.
 
 ### Does the checker store the domains I look up?
 
