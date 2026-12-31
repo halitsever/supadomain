@@ -40,9 +40,9 @@ Check when a domain expires with an RDAP lookup: one curl command, a jq filter f
 
 The life of an expired domain name: the registrar's grace period, redemption, pending delete, release, drop catching, and what a new owner can do with it.
 
-## [ICANN Lookup: what ICANN's registration data tool shows and where it gets it](/blog/icann-lookup)
+## [ICANN domain lookup: registrar, dates, status and owner](/blog/icann-lookup)
 
-ICANN Lookup is ICANN's RDAP client for domain data: what its results show, where each field comes from, why contacts are hidden, and the same query in curl.
+Look up a domain's registrar, dates, status and abuse contact from the registry itself, and see what ICANN Lookup shows, where it comes from and what it hides.
 
 ## [Domain age: how to check when a domain was registered](/blog/domain-age)
 
