@@ -6,7 +6,7 @@
 
 - [Home](https://projects.halit.org/supadomain/): what Supadomain does and its limits
 - [Getting started](https://projects.halit.org/supadomain/guide/getting-started): install on Node.js and MongoDB
-- [How to monitor domain expiration](https://projects.halit.org/supadomain/guide/monitor-domain-expiration): manual checks and monitors compared
+- [How to monitor domain expiration](https://projects.halit.org/supadomain/guide/monitor-domain-expiration): builds a daily expiry check script with Slack, Discord, ntfy or GitHub Actions alerts, and compares it with other methods
 - [Slack expiry alerts](https://projects.halit.org/supadomain/guide/slack-alerts): webhook setup and when an alert fires
 - [RDAP vs WHOIS](https://projects.halit.org/supadomain/guide/rdap-vs-whois): how expiry dates are read
 - [Configuration](https://projects.halit.org/supadomain/guide/configuration): environment variables and stored data
