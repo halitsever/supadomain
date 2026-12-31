@@ -7,6 +7,7 @@ import './custom.css'
 import Landing from './Landing.vue'
 import DomainRecord from './DomainRecord.vue'
 import ExpiryChecker from './ExpiryChecker.vue'
+import ExpiryList from './ExpiryList.vue'
 import StatusDecoder from './StatusDecoder.vue'
 import RedactedFields from './RedactedFields.vue'
 import RdapServerFinder from './RdapServerFinder.vue'
@@ -18,6 +19,7 @@ export default {
     app.component('Landing', Landing)
     app.component('DomainRecord', DomainRecord)
     app.component('ExpiryChecker', ExpiryChecker)
+    app.component('ExpiryList', ExpiryList)
     app.component('StatusDecoder', StatusDecoder)
     app.component('RedactedFields', RedactedFields)
     app.component('RdapServerFinder', RdapServerFinder)

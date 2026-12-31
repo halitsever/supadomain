@@ -13,7 +13,7 @@
 
 ## Tools
 
-- [Domain expiry checker](https://projects.halit.org/supadomain/domain-expiry-checker/): RDAP lookup in the browser, with the TLDs that work
+- [Domain expiry checker](https://projects.halit.org/supadomain/domain-expiry-checker/): RDAP lookup in the browser for one domain or a list of up to 50, with CSV and calendar reminders, and the TLDs that work
 
 ## Blog
 
