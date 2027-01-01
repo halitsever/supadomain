@@ -46,7 +46,7 @@ Look up a domain's registrar, dates, status and abuse contact from the registry 
 
 ## [Domain age: how to check when a domain was registered](/blog/domain-age)
 
-Domain age is the time since a domain was registered. Read the registration date from RDAP with one command, and learn why transfers keep it but drops reset it.
+Check the age of up to 50 domains at once, free and without an account. Dates come straight from each registry, with the age in years and months and a CSV file.
 
 ## [A free WHOIS API: query RDAP and get JSON back](/blog/whois-api)
 
@@ -62,4 +62,4 @@ An EPP code, or auth code, lets you move a domain to a new registrar. Where GoDa
 
 ## [Run MongoDB in Docker for a self-hosted app](/blog/mongodb-docker)
 
-Run MongoDB in Docker for a self-hosted app: a compose file with a root user, a named volume and a healthcheck, the authSource connection string and backups.
+Make a MongoDB Docker Compose file with a login, a volume and a healthcheck, plus the matching connection string. Then upgrade to 9.0 without losing your data.
