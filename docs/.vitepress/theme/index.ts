@@ -12,6 +12,7 @@ import StatusDecoder from './StatusDecoder.vue'
 import RedactedFields from './RedactedFields.vue'
 import RdapServerFinder from './RdapServerFinder.vue'
 import MonitorScript from './MonitorScript.vue'
+import RdapCode from './RdapCode.vue'
 import SlackMessage from './SlackMessage.vue'
 import TransferCheck from './TransferCheck.vue'
 
@@ -26,6 +27,7 @@ export default {
     app.component('RedactedFields', RedactedFields)
     app.component('RdapServerFinder', RdapServerFinder)
     app.component('MonitorScript', MonitorScript)
+    app.component('RdapCode', RdapCode)
     app.component('SlackMessage', SlackMessage)
     app.component('TransferCheck', TransferCheck)
   },

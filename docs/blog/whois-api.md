@@ -1,24 +1,29 @@
 ---
-title: "A Free WHOIS API Alternative: Query RDAP as JSON"
+title: "Free WHOIS API With No Key: Scripts for Your Domains"
 titleTemplate: false
-description: "Use RDAP as a free WHOIS API: one HTTPS request returns JSON with expiry date, status, registrar and nameservers. Examples in curl and Node.js, plus the limits."
+description: "Get WHOIS data as JSON with no key and no sign-up. Enter your domains, copy a script for curl, Node.js, Python or PHP, and compare free limits of other APIs."
 headline: "A free WHOIS API: query RDAP and get JSON back"
 date: "2026-11-28"
+updated: "2027-01-01"
 keyword: "whois api"
 faq: [{"q": "Is there a free WHOIS API?", "a": "For gTLDs, RDAP is one. Every gTLD registry and registrar must run an RDAP server that answers HTTPS requests with JSON, with no key. Public redirectors such as rdap.org send you to the right server."}, {"q": "Do I need an API key for RDAP?", "a": "No, not for public data. Servers may rate-limit you with HTTP 429, and some answer 403 to clients they do not like, so send a descriptive User-Agent and pause between requests."}, {"q": "Why does my RDAP request return 404?", "a": "The name may not be registered, you may have queried a subdomain, or the TLD has no RDAP server in IANA's bootstrap file, which is the case for many ccTLDs such as .io and .de."}]
 ---
 
 # A free WHOIS API: query RDAP and get JSON back
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">Most WHOIS APIs are paid services that parse text WHOIS replies into JSON. For gTLD domains you often do not need one: the registries already answer in JSON over RDAP, the protocol that replaced WHOIS, with no key and no sign-up. Here is how to call it, what comes back, and where it falls short.</p>
+<p class="lead">Most WHOIS APIs are paid services that parse text WHOIS replies into JSON. For gTLD domains you often do not need one: the registries already answer in JSON over RDAP, the protocol that replaced WHOIS, with no key and no sign-up. Enter your domains, pick a language and copy the script.</p>
+
+<RdapCode />
+
+Each script prints one line of JSON per domain. We ran all four on 1 January 2027 with the same names, and they gave the same fields. The curl, Node.js and Python scripts asked rdap.org live. The PHP one read saved copies of the same answers.
 
 ## Why RDAP works as a WHOIS API
 
 WHOIS on port 43 returns free-form text whose layout differs per registry. RDAP returns JSON in a format fixed by [RFC 9083](https://www.rfc-editor.org/rfc/rfc9083), over plain HTTPS. ICANN's [RDAP page](https://www.icann.org/rdap) says all gTLD registries and registrars must provide RDAP, and that since 28 January 2025 they no longer have to provide WHOIS (.com, .name and .post excepted). ICANN's own [lookup tool](/blog/icann-lookup) is an RDAP client.
 
-Each TLD has its own RDAP server. IANA publishes which one in a bootstrap file, `https://data.iana.org/rdap/dns.json`; on 28 November 2026 it listed 592 entries. You can read that file yourself, or call a redirector such as [rdap.org](https://about.rdap.org/), which answers with an HTTP 302 to the right registry:
+Each TLD has its own RDAP server. IANA publishes which one in a bootstrap file, `https://data.iana.org/rdap/dns.json`; on 1 January 2027 it covered 1,205 endings. You can read that file yourself, or call a redirector such as [rdap.org](https://about.rdap.org/), which answers with an HTTP 302 to the right registry:
 
 ```bash
 curl -sI https://rdap.org/domain/example.com | grep -i -E '^HTTP|^location'
@@ -47,56 +52,32 @@ The fields you usually want:
 | Nameservers | `nameservers[].ldhName` |
 | Contacts | other `entities[]`, usually redacted ([why](/blog/rdap-server-redacted-the-value)) |
 
-## A lookup in Node.js
+## If a request fails
 
-Node 18 and later have `fetch` built in, so this runs with no dependencies:
+- **403.** rdap.org refuses the default User-Agent of Node. We got a 403 for `node` on 28 November 2026 and again on 1 January 2027, and the normal redirect with a descriptive one. Put your own name and contact address in the script.
+- **404.** The name is not registered, it is a subdomain, or its ending has no RDAP server.
+- **429.** You went too fast. rdap.org allows [10 requests in 10 seconds](https://about.rdap.org/), so the scripts wait 1.1 seconds after each name. For long lists, read IANA's file once and ask each registry directly.
 
-```js
-const domain = process.argv[2] ?? "example.com";
+The [domain expiry checker](/domain-expiry-checker/) on this site does the lookup in your browser for a whole list and sorts it by date.
 
-const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, {
-  headers: {
-    Accept: "application/rdap+json",
-    "User-Agent": "my-domain-tool/1.0 (+https://example.com/contact)",
-  },
-});
-if (!res.ok) throw new Error(`RDAP lookup for ${domain} failed: HTTP ${res.status}`);
+## Free WHOIS APIs compared
 
-const data = await res.json();
-const date = (action) => data.events?.find((e) => e.eventAction === action)?.eventDate ?? null;
-const registrar = data.entities?.find((e) => e.roles?.includes("registrar"));
+These answer for endings that RDAP does not cover, or save you the parsing. The limits are from each provider's own page on 1 January 2027. We did not test the services.
 
-console.log({
-  domain: data.ldhName,
-  registered: date("registration"),
-  expires: date("expiration"),
-  status: data.status ?? [],
-  registrar: registrar?.vcardArray?.[1]?.find((f) => f[0] === "fn")?.[3] ?? null,
-  nameservers: (data.nameservers ?? []).map((n) => n.ldhName.toLowerCase()),
-});
-```
+| API | Key | Free limit |
+| --- | --- | --- |
+| RDAP through rdap.org | No | 10 requests in 10 seconds |
+| [Domainee](https://domainee.dev/free-apis/whois-lookup) | No | 30 a minute, 500 a day |
+| [WhoisJSON](https://whoisjson.com/free-domain-api) | Yes | 20 a minute, 1,000 a month |
+| [WhoisXML API](https://whois.whoisxmlapi.com/) | Yes | 500 requests in total |
+| [who-dat](https://github.com/Lissy93/who-dat) | No | None if you host it yourself |
 
-Saved as `rdap.mjs` and run with Node 22 on 28 November 2026, `node rdap.mjs github.com` printed:
-
-```text
-{
-  domain: 'GITHUB.COM',
-  registered: '2007-10-09T18:20:50Z',
-  expires: '2028-10-09T18:20:50Z',
-  status: [ 'client delete prohibited', 'client transfer prohibited', 'client update prohibited' ],
-  registrar: 'MarkMonitor Inc.',
-  nameservers: [ 'dns1.p08.nsone.net', 'dns2.p08.nsone.net', ... ]
-}
-```
-
-**Set the User-Agent.** In the same test, the request without that header failed: rdap.org answered HTTP 403 to Node's default User-Agent (`node`), and `curl -A node` got the same 403, while a descriptive User-Agent got the normal 302. The Verisign server itself answered the default client. A name and a contact URL in the header is polite anyway, and it keeps you out of filters aimed at anonymous scripts.
-
-rdap.org also sends `Access-Control-Allow-Origin: *`, so the same `fetch` works from a web page, where browsers set their own User-Agent. The [domain expiry checker](/domain-expiry-checker/) on this site skips the redirector and reads IANA's bootstrap file from the browser instead.
+Domainee is built on RDAP too, so it has the same gaps. who-dat is open source. It asks RDAP first and falls back to WHOIS, which helps with endings such as .io.
 
 ## Limits compared with a paid WHOIS API
 
-- **No RDAP for many ccTLDs.** .io, .co, .de, .eu and other country codes are not in the bootstrap file, so you get a 404. Paid APIs often scrape those registries' WHOIS or web pages. See [no registry RDAP server was identified](/blog/no-registry-rdap-server).
-- **Not every registry publishes every field.** Some ccTLD servers that do run RDAP leave out the expiration event.
+- **No RDAP for many ccTLDs.** On 1 January 2027, .io, .co, .me, .us, .de, .eu, .es, .it, .ch, .se and .tr were not in the bootstrap file, so you get a 404. .uk, .fr, .nl, .ca, .au, .in, .br, .pl and .ai were. Paid APIs often scrape the missing registries' WHOIS or web pages. See [no registry RDAP server was identified](/blog/no-registry-rdap-server).
+- **Not every registry publishes every field.** In our run, `nic.uk` came back with a registrar and nameservers but no dates.
 - **Rate limits.** Registries and rdap.org can answer bursts with HTTP 429 or 403. Pause between requests and cache answers; expiry dates change about once a year.
 - **Redacted contacts.** RDAP will not tell you who owns a domain when the registrar withholds it. No legitimate API can, apart from the disclosure processes ICANN describes.
 - **No history.** RDAP answers with the current record only. Historic WHOIS is a separate, paid kind of product.
