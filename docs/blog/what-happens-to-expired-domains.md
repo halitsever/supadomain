@@ -72,6 +72,6 @@ Yes, until the redemption period ends: renew it at the registrar before deletion
 ## Related posts
 
 - [Domain renewal: grace period, redemption and auto-renew](/blog/domain-renewal)
-- [Transferring an expired domain: what ICANN's rules allow](/blog/transfer-expired-domain)
+- [Can you transfer a domain that has expired?](/blog/transfer-expired-domain)
 - [Domain expiry scam emails: check the real date first](/blog/domain-expiry-scam-email)
 - [All posts](/blog/)

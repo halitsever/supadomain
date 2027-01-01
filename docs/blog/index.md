@@ -16,9 +16,9 @@ Get a Slack webhook URL in four steps, then build the message to send: text, lin
 
 How domain renewal works for .com and other gTLDs under ICANN rules: reminder emails, auto-renew, the grace period after expiry, redemption fees and deletion.
 
-## [Transferring an expired domain: what ICANN's rules allow](/blog/transfer-expired-domain)
+## [Can you transfer a domain that has expired?](/blog/transfer-expired-domain)
 
-Yes, in most cases. What ICANN's Transfer Policy says about expired domains, the 60-day locks, redemption, auth codes and the year a transfer adds.
+Usually yes, until it enters redemption. Enter your domain to see if it can move now, what blocks it, and when the 60-day transfer lock ends.
 
 ## [Why an RDAP lookup says the value was redacted, and what stays visible](/blog/rdap-server-redacted-the-value)
 
@@ -56,9 +56,9 @@ Use RDAP as a free WHOIS API: one HTTPS request returns JSON with expiry date, s
 
 Enter a domain or paste its status: see what clientTransferProhibited, clientHold and every other EPP status code means, and what you have to do.
 
-## [EPP code: the domain transfer code explained](/blog/epp-code)
+## [EPP code: what it is and where your registrar shows it](/blog/epp-code)
 
-An EPP code, or auth code, proves you hold a domain when you move it to a new registrar. Where to find it, ICANN's five-day rule and the lock to lift first.
+An EPP code, or auth code, lets you move a domain to a new registrar. Where GoDaddy, Namecheap, Squarespace, Cloudflare, IONOS and Hostinger show it.
 
 ## [Run MongoDB in Docker for a self-hosted app](/blog/mongodb-docker)
 
