@@ -130,6 +130,6 @@ No. It only stops a transfer to another registrar. The codes that take a site of
 ## Related posts
 
 - [EPP code: what it is and how to get one](/blog/epp-code)
-- [Transferring an expired domain: what ICANN's rules allow](/blog/transfer-expired-domain)
+- [Can you transfer a domain that has expired?](/blog/transfer-expired-domain)
 - [ICANN Lookup: what the registration data tool shows](/blog/icann-lookup)
 - [All posts](/blog/)

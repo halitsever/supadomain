@@ -77,7 +77,7 @@ Yes, but its length depends on the registrar. ICANN requires that you can still 
 
 ## Related posts
 
-- [Transferring an expired domain: what ICANN's rules allow](/blog/transfer-expired-domain)
+- [Can you transfer a domain that has expired?](/blog/transfer-expired-domain)
 - [Find a domain's expiry date with one RDAP command](/blog/check-domain-expiry-date)
 - [The life of an expired domain name, from grace period to drop](/blog/what-happens-to-expired-domains)
 - [All posts](/blog/)

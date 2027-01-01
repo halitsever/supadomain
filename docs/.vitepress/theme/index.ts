@@ -13,6 +13,7 @@ import RedactedFields from './RedactedFields.vue'
 import RdapServerFinder from './RdapServerFinder.vue'
 import MonitorScript from './MonitorScript.vue'
 import SlackMessage from './SlackMessage.vue'
+import TransferCheck from './TransferCheck.vue'
 
 export default {
   extends: DefaultTheme,
@@ -26,5 +27,6 @@ export default {
     app.component('RdapServerFinder', RdapServerFinder)
     app.component('MonitorScript', MonitorScript)
     app.component('SlackMessage', SlackMessage)
+    app.component('TransferCheck', TransferCheck)
   },
 } satisfies Theme
