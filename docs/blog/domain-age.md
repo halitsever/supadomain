@@ -1,22 +1,25 @@
 ---
-title: "How to Check Domain Age With an RDAP Lookup"
+title: "Free Domain Age Checker for up to 50 Domains at Once"
 titleTemplate: false
-description: "Domain age is the time since a domain was registered. Read the registration date from RDAP with one command, and learn why transfers keep it but drops reset it."
+description: "Check the age of up to 50 domains at once, free and without an account. Dates come straight from each registry, with the age in years and months and a CSV file."
 headline: "Domain age: how to check when a domain was registered"
 date: "2026-11-28"
+updated: "2027-01-01"
 keyword: "domain age"
-faq: [{"q": "How do I check the age of a domain?", "a": "Look up the domain over RDAP and read the event with eventAction registration. curl -sL https://rdap.org/domain/example.com piped to jq shows it, and an in-browser RDAP checker shows it as Registered."}, {"q": "Does transferring a domain reset its age?", "a": "No. A transfer to another registrar keeps the registration date and adds a separate transfer event. The date only starts over when the name is deleted and someone registers it again."}, {"q": "Why does a domain age checker show a different date?", "a": "Some tools show the date of a registrar's own record, a cached WHOIS copy or the first time they saw a site. The registry's RDAP registration event is the date the current registration started."}]
+faq: [{"q": "How do I check the age of a domain?", "a": "Enter it in the checker on this page. It asks the registry and shows the registration date with the age in years and months. On the command line, read the event with eventAction registration from curl -sL https://rdap.org/domain/example.com."}, {"q": "Can I check the age of many domains at once?", "a": "Yes, up to 50 at a time on this page. Paste one domain per line, then save the dates as a CSV file. Registries limit fast lookups, so each one gets a question every 0.8 seconds."}, {"q": "Does transferring a domain reset its age?", "a": "No. A transfer to another registrar keeps the registration date and adds a separate transfer event. The date only starts over when the name is deleted and someone registers it again."}, {"q": "Why does a domain age checker show a different date?", "a": "Some tools show the date of a registrar's own record, a cached WHOIS copy or the first time they saw a site. The registry's RDAP registration event is the date the current registration started."}]
 ---
 
 # Domain age: how to check when a domain was registered
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
 
 <p class="lead">Domain age is the time since the current registration of a domain name started. The registry publishes that start date over RDAP as a <code>registration</code> event, so you can read it yourself in a second instead of trusting a third-party age checker.</p>
 
-## The quick way
+## Check one domain or a whole list
 
-Type the domain into the [domain expiry checker](/domain-expiry-checker/). It queries the registry's RDAP server from your browser and lists the **Registered** date next to the expiry date, registrar and status codes.
+<AgeList />
+
+Your browser asks each registry itself, so the list does not pass through a server of ours. Registries limit fast lookups, which is why 50 .com names take about 40 seconds. Endings such as .io, .co and .de have no public RDAP server and show no date. For the expiry date, registrar and status codes of a single name, use the [domain expiry checker](/domain-expiry-checker/).
 
 ## With curl and jq
 
@@ -37,7 +40,7 @@ echo "$(( ($(date +%s) - $(date -d "$reg" +%s)) / 31557600 )) years"
 
 That uses GNU `date` (Linux). On macOS, install `coreutils` and call `gdate`. 31,557,600 is the number of seconds in an average year of 365.25 days.
 
-Here is what the registries returned for a few well-known names on the same day:
+Here is what the registries returned for a few well-known names, last checked on 1 January 2027:
 
 | Domain | Registration event | Other events |
 | --- | --- | --- |
@@ -77,7 +80,11 @@ The registration date is not personal data and stays visible when the registrant
 
 ### How do I check the age of a domain?
 
-Look up the domain over RDAP and read the event with eventAction registration. curl -sL https://rdap.org/domain/example.com piped to jq shows it, and an in-browser RDAP checker shows it as Registered.
+Enter it in the checker on this page. It asks the registry and shows the registration date with the age in years and months. On the command line, read the event with eventAction registration from curl -sL https://rdap.org/domain/example.com.
+
+### Can I check the age of many domains at once?
+
+Yes, up to 50 at a time on this page. Paste one domain per line, then save the dates as a CSV file. Registries limit fast lookups, so each one gets a question every 0.8 seconds.
 
 ### Does transferring a domain reset its age?
 

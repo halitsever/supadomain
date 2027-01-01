@@ -19,7 +19,7 @@ export const daysLeft = (date: Date, now = Date.now()) => Math.floor((date.getTi
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
-async function ask(server: string, name: string): Promise<{ expires: Date | null; note: string; busy?: boolean }> {
+async function ask(server: string, name: string, action: string): Promise<{ expires: Date | null; note: string; busy?: boolean }> {
   const tld = name.split('.').pop()
   let res: Response
   try {
@@ -31,7 +31,7 @@ async function ask(server: string, name: string): Promise<{ expires: Date | null
   if (res.status === 429 || res.status === 403) return { expires: null, note: `The .${tld} registry limits lookups. Try this one later`, busy: true }
   if (!res.ok) return { expires: null, note: `The .${tld} registry answered with error ${res.status}` }
   try {
-    const event = (await res.json()).events?.find((one: any) => one.eventAction === 'expiration')
+    const event = (await res.json()).events?.find((one: any) => one.eventAction === action)
     const date = event?.eventDate ? new Date(event.eventDate) : null
     return date && !Number.isNaN(date.getTime()) ? { expires: date, note: '' } : { expires: null, note: `The .${tld} registry does not publish the date` }
   } catch {
@@ -39,8 +39,8 @@ async function ask(server: string, name: string): Promise<{ expires: Date | null
   }
 }
 
-/** Each registry gets one question at a time with a pause, and different registries are asked side by side. */
-export async function checkAll(names: string[], report: (row: Row) => void, stopped: () => boolean, pause = 800) {
+/** Each registry gets one question at a time with a pause, and different registries are asked side by side. `action` is the RDAP event to read. */
+export async function checkAll(names: string[], report: (row: Row) => void, stopped: () => boolean, pause = 800, action = 'expiration') {
   const map = await loadBootstrap()
   const groups = new Map<string, string[]>()
   for (const name of names) {
@@ -52,11 +52,11 @@ export async function checkAll(names: string[], report: (row: Row) => void, stop
     for (const [i, name] of list.entries()) {
       if (i) await wait(pause)
       if (stopped()) return
-      let answer = await ask(server, name)
+      let answer = await ask(server, name, action)
       if (answer.busy) {
         await wait(pause * 5)
         if (stopped()) return
-        answer = await ask(server, name)
+        answer = await ask(server, name, action)
       }
       if (stopped()) return
       report({ name, expires: answer.expires, note: answer.note, state: 'done' })
