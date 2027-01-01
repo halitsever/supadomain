@@ -50,7 +50,7 @@ Domain age is the time since a domain was registered. Read the registration date
 
 ## [A free WHOIS API: query RDAP and get JSON back](/blog/whois-api)
 
-Use RDAP as a free WHOIS API: one HTTPS request returns JSON with expiry date, status, registrar and nameservers. Examples in curl and Node.js, plus the limits.
+Get WHOIS data as JSON with no key and no sign-up. Enter your domains, copy a script for curl, Node.js, Python or PHP, and compare free limits of other APIs.
 
 ## [Domain status codes: clientTransferProhibited and the rest, explained](/blog/domain-status-codes)
 
